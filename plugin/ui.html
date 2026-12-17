@@ -282,7 +282,7 @@
     // disk — so the update is: download the two files, drop them into the
     // plugin folder, reopen. Figma reads them from disk on every run, so no
     // re-import is needed.
-    VERSION: '1.4.0',
+    VERSION: '1.4.1',
     UPDATE_URL: 'https://raw.githubusercontent.com/Asistor1/asseter-index/main/plugin/version.json',
     // Top level of filtering — products. This order is the tab order.
     PRODUCTS: ['PlantIn', 'CoinIn', 'RockIn', 'SportDex'],
@@ -597,7 +597,9 @@
   // "$1,668" -> "1K – 10K"; a segment with no figure (an unpriced coin) has no
   // bracket and simply drops out of this filter.
   function priceBandOf(segment) {
-    const m = String(segment).match(/([$€£¥₣])\s*([\d][\d.,]*)\s*(million|billion|m|bn)?/i);
+    // Symbols plus the codes the library actually uses: rand (R344) and
+    // dirham (AED250).
+    const m = String(segment).match(/([$€£¥₣]|AED|ZAR|R)\s*([\d][\d.,]*)\s*(million|billion|m|bn)?/i);
     if (!m) return '';
     let value = Number(m[2].replace(/,/g, ''));
     if (isNaN(value)) return '';

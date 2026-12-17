@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "notes": "Rocks: one card per stone + Shape filter. Coins: split by year and price, new Year and Cost filters",
+  "version": "1.4.1",
+  "notes": "New countries: BG, CO, GR, IL, NL, UAE, DZ, ZA. Cost filter now reads rand and dirham prices",
   "files": {
     "ui.html": "https://raw.githubusercontent.com/Asistor1/asseter-index/main/plugin/ui.html",
     "code.js": "https://raw.githubusercontent.com/Asistor1/asseter-index/main/plugin/code.js"
