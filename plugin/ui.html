@@ -275,15 +275,15 @@
     // The index itself comes from raw, which serves the branch head without a
     // CDN cache in front of it; the previews it points to are on jsDelivr,
     // pinned to a commit (see cdnBase in the file).
-    INDEX_URL: 'https://raw.githubusercontent.com/Asistor1/asseter-index/main/asseter-index.json',
+    INDEX_URL: 'https://raw.githubusercontent.com/plantin-org/asseter-index/main/asseter-index.json',
 
     // This build's version, and where to ask whether a newer one exists. The
     // plugin cannot replace its own files — the sandbox has neither network nor
     // disk — so the update is: download the two files, drop them into the
     // plugin folder, reopen. Figma reads them from disk on every run, so no
     // re-import is needed.
-    VERSION: '1.4.1',
-    UPDATE_URL: 'https://raw.githubusercontent.com/Asistor1/asseter-index/main/plugin/version.json',
+    VERSION: '1.4.2',
+    UPDATE_URL: 'https://raw.githubusercontent.com/plantin-org/asseter-index/main/plugin/version.json',
     // Top level of filtering — products. This order is the tab order.
     PRODUCTS: ['PlantIn', 'CoinIn', 'RockIn', 'SportDex'],
 
@@ -601,7 +601,9 @@
     // dirham (AED250).
     const m = String(segment).match(/([$€£¥₣]|AED|ZAR|R)\s*([\d][\d.,]*)\s*(million|billion|m|bn)?/i);
     if (!m) return '';
-    let value = Number(m[2].replace(/,/g, ''));
+    // "€10.000" is ten thousand euro, "$12.33" is twelve dollars: a dot or a
+    // comma with exactly three digits behind it separates thousands.
+    let value = Number(m[2].replace(/([.,])(\d{3})(?!\d)/g, '$2').replace(/,/g, '.'));
     if (isNaN(value)) return '';
     const scale = (m[3] || '').toLowerCase();
     if (scale === 'million' || scale === 'm') value *= 1e6;

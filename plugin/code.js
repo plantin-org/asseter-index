@@ -249,8 +249,9 @@ function pricesIn(text) {
     let m;
     PRICE_RE.lastIndex = 0;
     while ((m = PRICE_RE.exec(text)) !== null) {
-        // "12,500" is twelve thousand five hundred; "924.87" is not.
-        const digits = m[2].replace(/,/g, '');
+        // "12,500" and "10.000" are thousands; "924.87" is not — the separator is
+        // whichever symbol has exactly three digits behind it.
+        const digits = m[2].replace(/([.,])(\d{3})(?!\d)/g, '$2').replace(/,/g, '.');
         let value = Number(digits);
         if (isNaN(value))
             continue;

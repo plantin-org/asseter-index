@@ -1,8 +1,8 @@
 {
-  "version": "1.4.1",
-  "notes": "New countries: BG, CO, GR, IL, NL, UAE, DZ, ZA. Cost filter now reads rand and dirham prices",
+  "version": "1.4.2",
+  "notes": "Catalog moved to the plantin-org organization",
   "files": {
-    "ui.html": "https://raw.githubusercontent.com/Asistor1/asseter-index/main/plugin/ui.html",
-    "code.js": "https://raw.githubusercontent.com/Asistor1/asseter-index/main/plugin/code.js"
+    "ui.html": "https://raw.githubusercontent.com/plantin-org/asseter-index/main/plugin/ui.html",
+    "code.js": "https://raw.githubusercontent.com/plantin-org/asseter-index/main/plugin/code.js"
   }
 }
